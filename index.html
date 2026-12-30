@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Hand-over agent</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--navy:#1f2a52;--teal:#00bec7;--deep:#006a71;--pale:#e3f6f7;--grey:#f4f6f9;--line:#cfd6e0}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--navy);font:17px/1.55 Roboto,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:18px}
+h1,h2,h3{font-family:Poppins,Arial,sans-serif;line-height:1.25;margin:0 0 8px}h1{font-size:32px}h2{font-size:25px}h3{font-size:18px}h1:focus,h2:focus{outline:none}
+p{margin:0 0 12px}
+nav ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:0;margin:0 0 16px}
+nav button{width:100%;height:100%;min-height:46px;border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;font:500 14px/1.2 Roboto,Arial,sans-serif;padding:6px 4px;cursor:pointer}
+nav button.done{background:var(--pale);border-color:var(--teal)}nav button[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+.hero{background:var(--teal);border-radius:16px;padding:26px;display:grid;grid-template-columns:1fr 210px;gap:20px;align-items:center}.hero svg{width:100%;display:block}
+.hero p{font-size:19px;margin:0}
+.facts{background:var(--grey);border-radius:14px;padding:18px 22px;margin:16px 0}.facts ul{margin:0;padding-left:20px}.facts li{margin:5px 0}
+label.t{display:block;font:600 19px/1.35 Poppins,Arial,sans-serif;margin:0 0 6px}
+textarea{width:100%;min-height:170px;border:2px solid #7a849c;border-radius:10px;padding:13px;font:inherit;color:inherit;background:#fff;resize:vertical}textarea.s{min-height:76px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{background:var(--deep);color:#fff;border:2px solid var(--deep);border-radius:10px;padding:12px 22px;font:600 16px Poppins,Arial,sans-serif;cursor:pointer}.btn.alt{background:#fff;color:var(--navy);border-color:var(--navy)}.btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:focus-visible{outline:3px solid #b3261e;outline-offset:2px}
+.day{border:1px solid var(--line);border-radius:16px;overflow:hidden}.day header{background:var(--navy);color:#fff;padding:18px 24px}.day header p{margin:0;color:#c9f3f5}.day header h2{margin:0}.day>div{padding:22px 24px}
+.msg{background:var(--grey);border-radius:4px 16px 16px 16px;padding:14px 18px;margin:0 0 18px;max-width:720px}.msg b{display:block;font-size:15px}
+.mine{border-left:5px solid var(--teal);padding:4px 0 4px 16px;margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.lit{border:2px solid var(--deep);border-radius:14px;padding:18px 20px;margin:20px 0;animation:in .35s}.lit .hit{background:#fdf1ea;border-radius:10px;padding:12px 14px;margin:12px 0 0}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.hint{font-size:14.5px;color:#4c5670;margin:6px 0 0}
+.sum{list-style:none;padding:0;margin:16px 0}.sum li{display:grid;grid-template-columns:120px 1fr;gap:4px 16px;border-top:1px solid var(--line);padding:12px 0}.sum p{margin:0}
+.r2{background:var(--pale);border-radius:14px;padding:20px 24px;margin:20px 0}.r2 ol{margin:0 0 14px;padding-left:22px}.r2 li{margin:5px 0}
+.foot{border-top:1px solid var(--line);margin-top:22px;padding-top:4px}
+[hidden]{display:none!important}
+@media(max-width:640px){main{padding:12px}nav ol{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr;padding:20px}.hero svg{max-width:150px}.sum li{grid-template-columns:1fr}.day>div,.day header{padding:18px 16px}h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+nav{display:none}#app{padding-top:8px}
+.left{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}.left li{border:2px solid var(--line);border-left:8px solid #d9622b;border-radius:12px;padding:14px 18px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:center}.left li.ok{border-left-color:#1d7a43}.left h3{margin:0 0 4px;font-size:18px}.left p{margin:0}.tag{display:inline-block;border-radius:6px;padding:1px 9px;font-weight:700;font-size:14px;background:#fdf1ea;color:#8a3d17;margin-left:6px}.ok .tag{background:#e8f6ed;color:#155f34}.sm{font:inherit;font-size:15px;font-weight:600;background:#fff;color:var(--navy,#1f2a52);border:2px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer}.sm:hover{border-color:#1f2a52}.sm:focus-visible{outline:3px solid #b3261e;outline-offset:2px}
+#res{margin-top:34px}#res[hidden]{display:none}#msg{min-height:1.5em;margin:10px 0 0;font-weight:700}
+@media(max-width:640px){.left li{grid-template-columns:1fr}.sm{justify-self:start}}
+</style></head><body><main>
+<nav aria-label="Your week"><ol id="nav"></ol></nav><div id="app"></div>
+<template id="robot"><svg viewBox="0 0 440 430" role="img" aria-label="Lit, a boxy robot, sitting at a desk with a laptop and a stack of paper">
+<circle cx="225" cy="210" r="195" fill="#5fd9dd"/>
+<path d="M225 60V32" stroke="#1f2a52" stroke-width="7"/><circle cx="225" cy="27" r="12" fill="#ff6b5e"/>
+<rect x="128" y="58" width="194" height="146" rx="30" fill="#fff"/><path d="M286 58h6a30 30 0 0 1 30 30v86a30 30 0 0 1-30 30h-6z" fill="#d3e3ee"/>
+<rect x="114" y="112" width="16" height="42" rx="7" fill="#1f2a52"/><rect x="320" y="112" width="16" height="42" rx="7" fill="#1f2a52"/>
+<rect x="148" y="82" width="152" height="96" rx="20" fill="#1f2a52"/>
+<circle cx="190" cy="120" r="14" fill="#00e0e6"/><circle cx="258" cy="120" r="14" fill="#00e0e6"/><circle cx="194" cy="116" r="4" fill="#fff"/><circle cx="262" cy="116" r="4" fill="#fff"/>
+<path id="mouth" d="M200 152H248" fill="none" stroke="#00e0e6" stroke-width="6" stroke-linecap="round"/>
+<rect x="205" y="204" width="40" height="20" fill="#9fb5c9"/>
+<path d="M142 370V252q0-32 32-32h102q32 0 32 32v118z" fill="#fff"/><path d="M276 220q32 0 32 32v118h-34V220z" fill="#d3e3ee"/>
+<path d="M146 258q-46 26-34 92M304 258q46 26 34 92" fill="none" stroke="#1f2a52" stroke-width="20" stroke-linecap="round"/>
+<path d="M150 268h150l12 98H138z" fill="#2f3d70"/><circle cx="225" cy="316" r="10" fill="#00bec7"/>
+
+<rect x="0" y="366" width="440" height="64" fill="#1f2a52"/><rect x="0" y="366" width="440" height="9" fill="#46558d"/>
+</svg></template>
+</main><script>
+const D=[
+['Where to find the answers',/\b((from|use|using|in|check|see|refer to|based on)\b[^.\n]{0,30}\b(guide|FAQs?|folder|document|page|intranet|sharepoint|handbook|site|schedule)|latest version|current version|FAQs?)\b/i,'I found two versions of the training guide and used the older one. Three people got the wrong start time.'],
+['What to do when it doesn’t know',/\b((don.?t|do not|can.?t|cannot|not|isn.?t|unable)\b[^.\n]{0,25}\b(know|sure|answer|find|guess|covered|make (it|anything) up)|unsure|if (you.?re |you are )?(stuck|in doubt)|guess|escalate\w*|only answer|anything else|any other questions?|other questions)\b/i,'Someone asked if they could do the training from home. The guide didn’t say, so I gave my best guess. It was wrong.'],
+['Which questions need a person',/\b((([Qq]uestions?|[Pp]ass|[Ff]orward|[Rr]efer|[Ee]scalate|[Dd]irect)\w*)\b[^.\n]{0,45}\bto (my |a |the |our )?(manager|person|human|colleague|team|HR|[A-Z][a-z]+)\b|[Ss]peak to (a|my)\b|[Pp]ersonal|[Ss]ensitive|[Aa]ccess(ibility)? needs?|[Aa]djustments?|[Cc]omplain\w*|([Ww]ait|[Ll]eave|[Kk]eep|[Ss]ave)\b[^.\n]{0,30}\b(for me|until I|when I|till I))/,'Someone asked for help because they use a screen reader. I sent them the standard booking link.'],
+['Who gets the reminder',/\b((latest|current|updated?|up[- ]to[- ]date|today.?s|booking) (list|report|bookings?|data|system)|check\w*[^.\n]{0,30}\b(list|bookings?|booked)|(remove|exclude|except|skip|leave out|not to|don.?t (send|email|remind))\b[^.\n]{0,45}\b(booked|leave|completed|done)|already booked|on leave)\b/i,'I used the list you saved last week. Nine people who had already booked got a reminder.'],
+['When to send reminders',/\b((on|every|each|by) (mon|tues|wednes|thurs|fri)day|daily|weekly(?! (bookings?|report|update))|once|twice|(one|two|1|2|a single) (reminders?|emails?|times?)|every (day|morning|week|second)|\d ?(am|pm)|first thing|start of the week|mid[- ]?week|(second|final|another|follow[- ]?up) reminder)\b/i,'You didn’t say when, so I sent one reminder on your last day of leave. Most people didn’t have time to book.'],
+['What goes in the report',/\b((include|show|list|cover|break\w* down|with|state|summari[sz]e)\b[^.\n]{0,45}\b(numbers?|how many|bookings?|booked|team|area|department|completions?|risks?|issues?|questions|percentage|attendance|progress)|by (team|area|department|business unit)|how many|last (week|month).?s report|template|same format|bullet|dot points?|one[- ]page)\b/i,'I reported the total number of bookings. The sponsor had asked to see them by team.'],
+['Who checks the report',/\b(drafts?|approv(e|al|ed|es)|sign[- ]?off|review\w*|check(s|ed)? (it|this|the report|the numbers|with)|to check|before (you |it )?(send\w*|goes?|is sent))\b/i,'I sent the report straight to the sponsor. Two people had cancelled that morning, so the number was out of date.'],
+['Telling people it’s an AI agent',/\b((you.?re|you are|it.?s|it is|as|from) (an? |my )?(AI|automated|agent|assistant|Lit)\b|sign\w*[^.\n]{0,25}(Lit|AI)\b|(tell|let|say|explain|introduce|make (it )?clear)[^.\n]{0,40}\b(AI|automated|agent|assistant|Lit|yourself)\b|automated (reply|message|response))/i,'My replies looked like they came from you. Two people wrote back and waited for you to answer.']];
+const KEY='eles-hand-over-v4',$=s=>document.querySelector(s),app=$('#app'),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={t:'',run:null,flip:[]};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x.t==='string'&&(x.run===null||typeof x.run==='string')&&Array.isArray(x.flip))S={t:x.t,run:x.run,flip:x.flip.filter(n=>Number.isInteger(n)&&n>=0&&n<D.length)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const scan=t=>D.map(d=>{const m=t.replace(/[\u2018\u2019]/g,"'").match(d[1]);return m?m[0].trim():''});
+app.innerHTML=`<div class="hero"><div><h1 tabindex="-1">The Hand-over agent</h1><p>You are going on leave for one week. You’ve set up Lit, an AI agent, to do three routine jobs while you’re away.</p></div>${$('#robot').innerHTML}</div>
+<div class="facts"><h2>Lit’s three jobs</h2><p>You’re running the training for a new customer system.</p><ol style="margin:8px 0 0;padding-left:24px"><li><strong>Answer common questions</strong> people email about the training.</li><li><strong>Remind people</strong> who haven’t booked a session.</li><li><strong>Send the sponsor</strong> the weekly bookings report.</li></ol></div>
+<label class="t" for="note">With your partner, write your instructions for Lit</label><textarea id="note" maxlength="4000">${esc(S.t)}</textarea><div class="row"><button class="btn" id="go">Go on leave</button></div><p id="msg" role="status"></p>
+<section id="res" hidden><h2 id="h" tabindex="-1"></h2><p id="sub"></p><ol class="left" id="list"></ol>
+<div class="r2"><h2>Talk about it with your partner</h2><p>What did you leave out because it seemed obvious?</p><p>Choose the one instruction you’d add first and share it with the group.</p><div class="row"><button class="btn" id="fix">Improve our instructions</button><button class="btn alt" id="reset">Start again</button></div></div></section>`;
+function draw(){const on=S.run!==null;$('#res').hidden=!on;if(!on)return;const h=scan(S.run),ok=D.map((d,i)=>!!h[i]!==S.flip.includes(i)),n=ok.filter(x=>!x).length;
+$('#h').textContent=n===0?'Welcome back. You didn’t leave anything out.':`Welcome back. You left out ${n===1?'1 thing':n+' things'}.`;
+$('#sub').textContent=(n?'Here’s what Lit did without that instruction. ':'')+'Lit looks for key words, so if it has misread your instructions, change the answer.';
+const ord=D.map((d,i)=>i).sort((a,b)=>ok[a]-ok[b]||a-b);
+$('#list').innerHTML=ord.map(i=>`<li class="${ok[i]?'ok':''}"><div><h3>${D[i][0]} <span class="tag">${ok[i]?'You covered this':'You left this out'}</span></h3><p>${ok[i]?(h[i]?`You wrote: “${esc(h[i])}”`:'You said your instructions cover this.'):'Lit: “'+D[i][2].replace(/“/g,'‘').replace(/”/g,'’')+'”'}</p></div><button class="sm" data-i="${i}" aria-label="${ok[i]?'We left this out':'We did say this'}: ${esc(D[i][0])}">${ok[i]?'We left this out':'We did say this'}</button></li>`).join('')}
+document.addEventListener('input',e=>{if(e.target.id==='note'){S.t=e.target.value;$('#msg').textContent='';save()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='go'){if(S.t.trim().length<15){$('#msg').textContent='Write at least one instruction first.';$('#note').focus();return}if(S.t!==S.run){S.run=S.t;S.flip=[]}save();draw();$('#h').focus({preventScroll:true});$('#res').scrollIntoView()}
+else if(b.dataset.i){const i=+b.dataset.i;S.flip=S.flip.includes(i)?S.flip.filter(x=>x!==i):[...S.flip,i];save();draw();$(`[data-i="${i}"]`).focus()}
+else if(b.id==='fix'){$('#note').focus({preventScroll:true});$('label.t').scrollIntoView()}
+else if(b.id==='reset'){S={t:'',run:null,flip:[]};$('#note').value='';save();draw();$('#app h1').focus({preventScroll:true});scrollTo(0,0)}});
+draw();
+</script></body></html>
